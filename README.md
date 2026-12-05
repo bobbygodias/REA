@@ -1,239 +1,254 @@
 <div align="center">
 
-<img src="docs/assets/rea-logo.png" alt="REA: Reverse Engineer Anything logo" width="200">
+<img src="docs/assets/rea-logo.png" alt="Logo do REA: Reverse Engineer Anything" width="200">
 
-# REA: Reverse Engineer Anything
+# REA: Faça engenharia reversa de qualquer coisa
 
-**See a feature you like. Understand how it works, down to the binary level.**
+**Viu uma funcionalidade de que gostou? Entenda como ela funciona, até o nível binário.**
 
-Ask your coding agent about an app, a game or a website. REA lets it look inside,<br />
-explain how a feature works, show the evidence, and build a version for your project.
+Pergunte ao seu agente de programação sobre um aplicativo, um jogo ou um site. O REA deixa o agente olhar por dentro,<br />
+explicar como uma funcionalidade funciona, mostrar as evidências e criar uma versão para o seu projeto.
 
-[![GitHub stars](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Monthly npm downloads](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
-[![MIT license](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
+[![Estrelas no GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
+[![Downloads mensais no npm](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
+[![Licença MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
-<sub>**English** · [简体中文](docs/readme/README_zh.md) · [繁體中文](docs/readme/README_zh-TW.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Українська](docs/readme/README_uk.md) · [Polski](docs/readme/README_pl.md) · [Português (Brasil)](docs/readme/README_pt-BR.md) · [العربية](docs/readme/README_ar.md) · [فارسی](docs/readme/README_fa.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [Italiano](docs/readme/README_it.md) · [Ελληνικά](docs/readme/README_el.md) · [മലയാളം](docs/readme/README_ml.md) · [Roman Urdu](docs/readme/README_ur-Latn.md) · [Română](docs/readme/README_ro.md) · [Български](docs/readme/README_bg.md) · [हिन्दी](docs/readme/README_hi.md) · [Nederlands](docs/readme/README_nl.md) · [বাংলা](docs/readme/README_bn.md)</sub>
+<sub>[English](docs/readme/README_UPSTREAM.md) · [简体中文](docs/readme/README_zh.md) · [繁體中文](docs/readme/README_zh-TW.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Українська](docs/readme/README_uk.md) · [Polski](docs/readme/README_pl.md) · **Português (Brasil)** · [العربية](docs/readme/README_ar.md) · [فارسی](docs/readme/README_fa.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [Italiano](docs/readme/README_it.md) · [Ελληνικά](docs/readme/README_el.md) · [മലയാളം](docs/readme/README_ml.md) · [Roman Urdu](docs/readme/README_ur-Latn.md) · [Română](docs/readme/README_ro.md) · [Български](docs/readme/README_bg.md) · [हिन्दी](docs/readme/README_hi.md) · [Nederlands](docs/readme/README_nl.md) · [বাংলা](docs/readme/README_bn.md)</sub>
 
-<a href="https://rea.tools/get-started/"><img alt="Get started" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Join us on Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Follow REA on X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
+<a href="https://rea.tools/pt-BR/get-started/"><img alt="Comece agora" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Participe do nosso Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Siga o REA no X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
 <br />
 
-<img src="docs/assets/readme/hero.jpg" alt="Your coding agent asks REA what /usr/bin/true does. REA opens it in Hopper, finds the entry point at 0x100000368, and shows the two instructions: mov w0, #0x0 and ret. The program reports success and exits." width="1000" />
+<img src="docs/assets/readme/hero.jpg" alt="Seu agente de programação pergunta ao REA o que /usr/bin/true faz. O REA abre o programa no Hopper, encontra o ponto de entrada em 0x100000368 e mostra as duas instruções: mov w0, #0x0 e ret. O programa informa sucesso e termina." width="1000" />
 
-<sub>REA opening a real program in Hopper for an agent. The answer comes with the instructions behind it.</sub>
+<sub>O REA abrindo um programa real no Hopper para um agente. A resposta vem acompanhada das instruções que a sustentam.</sub>
 
 </div>
 
-## What REA does
+## O que o REA faz
 
-See a feature in an app that you want in your own product? Ask your agent to
-investigate it with REA. It can inspect the app without its source code,
-explain how the feature works, show the evidence, and build a version for your
-project.
+Viu uma funcionalidade em um aplicativo que gostaria de ter no seu próprio
+produto? Peça ao seu agente para investigá-la com o REA. Ele pode inspecionar o
+aplicativo sem o código-fonte, explicar como a funcionalidade funciona,
+apresentar as evidências e criar uma versão para o seu projeto.
 
-REA connects your agent to tools for inspecting native binaries, JavaScript and
-Electron apps, .NET assemblies, and websites. You can also use the same tools
-from your terminal. Analysis runs on your computer, and results include the
-evidence and limitations behind each conclusion.
+O REA conecta seu agente a ferramentas para inspecionar binários nativos,
+aplicativos JavaScript e Electron, assemblies .NET e sites. Você também pode
+usar as mesmas ferramentas pelo terminal. A análise acontece no seu computador,
+e os resultados incluem as evidências e limitações por trás de cada conclusão.
 
-## Get started
+## Primeiros passos
 
-**[Follow the setup guide at rea.tools](https://rea.tools/get-started/)**. It
-walks through each step for your computer and agent, and gives you a prompt
-you can paste so your agent sets REA up for you.
+**[Siga o guia de configuração em rea.tools](https://rea.tools/pt-BR/get-started/)**.
+Ele mostra cada passo para o seu computador e o seu agente, e traz um texto
+pronto para colar, para que o seu agente configure o REA por você.
 
-Never used an AI agent? Start with the
-[beginner's guide](https://rea.tools/guides/new-to-ai-agents/). New to the
-term? Read [what reverse engineering is](https://rea.tools/guides/what-is-reverse-engineering/).
+Nunca usou um agente de IA? Comece pelo [guia para iniciantes](https://rea.tools/pt-BR/guides/new-to-ai-agents/). Primeira vez ouvindo o termo? Leia [o que é engenharia reversa](https://rea.tools/pt-BR/guides/what-is-reverse-engineering/).
 
-With [Node.js](https://rea.tools/get-started/#install-node) installed, run this
-from a trusted folder outside the project you plan to analyze:
+Com o [Node.js](https://rea.tools/pt-BR/get-started/#install-node) instalado,
+execute este comando em uma pasta confiável fora do projeto que você vai
+analisar:
 
 ```bash
 npx rea-agents setup
 ```
 
-Choose your agent, approve the setup plan, then restart your agent. Setup
-backs up your existing configuration first. Native analysis can use Hopper,
-Ghidra, IDA or Kuna if you have one; setup can install Hopper for you after
-asking. Then try [your first investigation](https://rea.tools/first-investigation/).
+Escolha seu agente, aprove o plano de configuração e reinicie o agente. A
+configuração faz antes um backup das suas configurações atuais. A análise
+nativa pode usar Hopper, Ghidra, IDA ou Kuna, se você tiver algum deles; a
+configuração pode instalar o Hopper para você depois de pedir sua permissão.
+Depois, experimente [sua primeira investigação](https://rea.tools/pt-BR/first-investigation/).
 
-To update later, run `npx rea-agents@latest setup` again, or ask your agent to
-update REA. Get REA only from this repository, [rea.tools](https://rea.tools/)
-or the [rea-agents npm package](https://www.npmjs.com/package/rea-agents).
+Para atualizar mais tarde, execute `npx rea-agents@latest setup` de novo ou
+peça ao seu agente para atualizar o REA. Obtenha o REA somente neste
+repositório, em [rea.tools](https://rea.tools/pt-BR/) ou no
+[pacote npm rea-agents](https://www.npmjs.com/package/rea-agents).
 
-Setup works with the [supported agents](docs/getting-started/installation.md#supported-agents);
-other agents that support local MCP servers can use
-[manual registration](docs/getting-started/installation.md#mcp-registry). The
-[installation guide](docs/getting-started/installation.md) also covers updates
-and troubleshooting.
+A configuração funciona com os [agentes compatíveis](docs/getting-started/installation.md#supported-agents);
+outros agentes que oferecem suporte a servidores MCP locais podem usar o
+[registro manual](docs/getting-started/installation.md#mcp-registry). O
+[guia de instalação](docs/getting-started/installation.md) também explica
+atualizações e solução de problemas.
 
-## Showcases
+## Casos de uso
 
-Each example starts with one question to an agent. Read the case study to see
-the evidence REA returned and how the result was checked.
+Cada exemplo começa com uma única pergunta a um agente. Leia o estudo de caso
+para ver as evidências que o REA retornou e como o resultado foi verificado.
 
-### Dinosaur game: change how fast it runs
+### Jogo do dinossauro: mude a velocidade do jogo
 
-<a href="https://rea.tools/examples/dino-lab/"><img src="docs/assets/readme/dino.jpg" alt="The rebuilt dinosaur game mid-jump with a speed slider, next to the agent's answer: the speed starts at 6 and grows by 0.001 each update while it is below 13." width="800" /></a>
+<a href="https://rea.tools/pt-BR/examples/dino-lab/"><img src="docs/assets/readme/dino.jpg" alt="O jogo do dinossauro reconstruído no meio de um pulo, com um controle deslizante de velocidade, ao lado da resposta do agente: a velocidade começa em 6 e aumenta 0,001 a cada atualização, enquanto estiver abaixo de 13." width="800" /></a>
 
-Find the rule that makes the game speed up, then rebuild it with a speed slider.
-[Play the rebuilt game](https://rea.tools/examples/dino-lab/)
+Encontre a regra que acelera o jogo e depois reconstrua-o com um controle
+deslizante de velocidade. [Jogue o jogo reconstruído](https://rea.tools/pt-BR/examples/dino-lab/)
 
-### Notion: follow a copy from the page to the clipboard
+### Notion: acompanhe uma cópia da página até a área de transferência
 
-<a href="https://rea.tools/showcase/notion/"><img src="docs/assets/readme/notion.jpg" alt="The path of Notion's copy action, from the page through the preload and main process to Electron's clipboard, joined by the notion:clipboard:write channel." width="800" /></a>
+<a href="https://rea.tools/pt-BR/showcase/notion/"><img src="docs/assets/readme/notion.jpg" alt="O caminho da ação de copiar do Notion, da página, passando pelo preload e pelo processo principal, até a área de transferência do Electron, ligados pelo canal notion:clipboard:write." width="800" /></a>
 
-Trace how Notion's desktop app copies text and HTML, step by step, with the
-code at each step. [Read the case study](https://rea.tools/showcase/notion/)
+Acompanhe, passo a passo, como o aplicativo de desktop do Notion copia texto e
+HTML, com o código de cada etapa. [Leia o estudo de caso](https://rea.tools/pt-BR/showcase/notion/)
 
-### Aegis: rebuild an Android app's login codes
+### Aegis: reconstrua os códigos de login de um aplicativo Android
 
-<a href="https://rea.tools/showcase/aegis/"><img src="docs/assets/readme/aegis.jpg" alt="A demo that turns a clock time into a 30-second block and a six-digit code, next to the agent's answer: the app mixes the block number with the account key." width="800" /></a>
+<a href="https://rea.tools/pt-BR/showcase/aegis/"><img src="docs/assets/readme/aegis.jpg" alt="Uma demonstração que transforma um horário em um bloco de 30 segundos e um código de seis dígitos, ao lado da resposta do agente: o aplicativo combina o número do bloco com a chave da conta." width="800" /></a>
 
-Find how the Aegis authenticator makes its six-digit login codes, then rebuild
-the calculation with a clock you can move. [Read the case study](https://rea.tools/showcase/aegis/)
+Descubra como o autenticador Aegis gera seus códigos de login de seis dígitos e
+depois reconstrua o cálculo com um relógio que você pode ajustar. [Leia o estudo de caso](https://rea.tools/pt-BR/showcase/aegis/)
 
-### DX-Ball: recover a game's sound panning
+### DX-Ball: recupere a panorâmica do som de um jogo
 
-<a href="https://rea.tools/showcase/dx-ball/"><img src="docs/assets/readme/dx-ball.jpg" alt="The DX-Ball sound-pan calculation, from the function at 0x00406400 to maintained C code checked against 3,205 original cases." width="800" /></a>
+<a href="https://rea.tools/pt-BR/showcase/dx-ball/"><img src="docs/assets/readme/dx-ball.jpg" alt="O cálculo de panorâmica do som do DX-Ball, da função em 0x00406400 até um código C mantido e verificado contra 3.205 casos do original." width="800" /></a>
 
-Recover how a brick's position sets where you hear the hit, and check the
-rebuilt C against the original in 3,205 cases.
-[Read the case study](https://rea.tools/showcase/dx-ball/) ·
-[Reconstruction repository](https://github.com/N0zoM1z0/dx-ball)
+Recupere como a posição de um tijolo define de que lado você ouve a batida e
+compare o C reconstruído com o original em 3.205 casos.
+[Leia o estudo de caso](https://rea.tools/pt-BR/showcase/dx-ball/) ·
+[Repositório da reconstrução](https://github.com/N0zoM1z0/dx-ball)
 
-### CTF: solve a flag checker
+### CTF: resolva um verificador de flag
 
-<a href="https://rea.tools/showcase/ctf/"><img src="docs/assets/readme/ctf.jpg" alt="One of the flag checker's masks selecting a single position, next to the agent's answer: 26 masks give 26 equations, and solving them gives the flag." width="800" /></a>
+<a href="https://rea.tools/pt-BR/showcase/ctf/"><img src="docs/assets/readme/ctf.jpg" alt="Uma das máscaras do verificador de flag selecionando uma única posição, ao lado da resposta do agente: 26 máscaras geram 26 equações, e resolvê-las revela a flag." width="800" /></a>
 
-Find the checks in DownUnderCTF's masked squares challenge, turn them into
-equations, and confirm the flag with the original program.
-[Read the case study](https://rea.tools/showcase/ctf/)
+Encontre as verificações do desafio masked squares do DownUnderCTF, transforme-as
+em equações e confirme a flag com o programa original.
+[Leia o estudo de caso](https://rea.tools/pt-BR/showcase/ctf/)
 
-### TH04: recover a DOS game's bullet rings
+### TH04: recupere os anéis de projéteis de um jogo de DOS
 
-<a href="https://rea.tools/showcase/th04/"><img src="docs/assets/readme/th04.jpg" alt="Two 16-bullet rings, one fixed and one aimed at the player, spaced 16 angle units apart." width="800" /></a>
+<a href="https://rea.tools/pt-BR/showcase/th04/"><img src="docs/assets/readme/th04.jpg" alt="Dois anéis de 16 projéteis, um fixo e outro mirado no jogador, espaçados em 16 unidades de ângulo." width="800" /></a>
 
-Find how the PC-98 game spaces a ring of bullets and aims it at the player.
-[Read the case study](https://rea.tools/showcase/th04/) ·
-[Reconstruction repository](https://github.com/N0zoM1z0/th04)
+Descubra como o jogo de PC-98 distribui um anel de projéteis e o mira no
+jogador. [Leia o estudo de caso](https://rea.tools/pt-BR/showcase/th04/) ·
+[Repositório da reconstrução](https://github.com/N0zoM1z0/th04)
 
-[See all case studies](https://rea.tools/showcase/)
+[Ver todos os estudos de caso](https://rea.tools/pt-BR/showcase/)
 
-Used REA on something interesting? Share it in an
-[issue](https://github.com/morluto/rea/issues) or a
-[pull request](https://github.com/morluto/rea/pulls) with the target, your
-question, and what you found.
+Usou o REA em algo interessante? Compartilhe em uma
+[issue](https://github.com/morluto/rea/issues) ou em um
+[pull request](https://github.com/morluto/rea/pulls), com o alvo, a sua
+pergunta e o que você descobriu.
 
-## How REA works
+## Como o REA funciona
 
-1. **You ask** your agent about an app, a game or a website on your computer.
-2. **REA looks inside** it for your agent, using tools such as Hopper, Ghidra
-   or IDA, and finds the code behind the feature.
-3. **Your agent reads the evidence**: the code, where it is used, and what is
-   still unknown. It can ask REA follow-up questions.
-4. **Your agent uses what it learned** to explain the feature, or to build and
-   test a version for your project.
+1. **Você pergunta** ao seu agente sobre um aplicativo, um jogo ou um site no
+   seu computador.
+2. **O REA olha por dentro** para o seu agente, usando ferramentas como Hopper,
+   Ghidra ou IDA, e encontra o código por trás da funcionalidade.
+3. **Seu agente lê as evidências**: o código, onde ele é usado e o que ainda é
+   desconhecido. Ele pode fazer novas perguntas ao REA.
+4. **Seu agente usa o que aprendeu** para explicar a funcionalidade ou para
+   criar e testar uma versão para o seu projeto.
 
-Agents connect to REA through MCP, and the command-line tool runs the same steps.
+Os agentes se conectam ao REA por MCP, e a ferramenta de linha de comando
+executa os mesmos passos.
 
 <a id="current-status"></a>
 
-## What you can analyze
+## O que você pode analisar
 
-REA covers native binaries, JavaScript and Electron apps, websites, .NET
-assemblies, Android apps, firmware, and recorded runtime and network activity.
-See [supported targets and requirements](docs/reference/supported-targets.md)
-and the [guides](https://rea.tools/guides/).
+O REA cobre binários nativos, aplicativos JavaScript e Electron, sites,
+assemblies .NET, aplicativos Android, firmware e atividade de execução e de
+rede gravada. Consulte os
+[formatos aceitos e requisitos](docs/reference/supported-targets.md) e os
+[guias](https://rea.tools/pt-BR/guides/).
 
 <a id="choosing-a-deep-analysis-provider"></a>
 
-For native decompilation, choose a provider that supports your target format
-and host OS. See [choosing a deep analysis provider](docs/reference/supported-targets.md#choosing-a-deep-analysis-provider).
-Already use Ghidra or IDA? See [use Ghidra or IDA with an AI agent](https://rea.tools/guides/ghidra-ida-ai-agent/).
+Para descompilação nativa, escolha um provedor compatível com o formato do seu
+alvo e com o sistema operacional do seu computador. Consulte
+[como escolher um provedor de análise profunda](docs/reference/supported-targets.md#choosing-a-deep-analysis-provider). Já usa Ghidra ou IDA? Veja [usar Ghidra ou IDA com um agente de IA](https://rea.tools/pt-BR/guides/ghidra-ida-ai-agent/).
 
-## Also in the box
+## O que mais vem junto
 
-- **A command-line tool.** Run the same analysis from your terminal, for
-  example `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`.
-  See the [CLI and Evidence guide](docs/getting-started/cli.md).
-- **Practice environments for agents.** Build a local copy of a recorded web
-  session or a Linux desktop app so an agent can practice a task and check its
-  result. See [Build an RL environment](https://rea.tools/guides/rl-environments/).
+- **Uma ferramenta de linha de comando.** Execute a mesma análise pelo
+  terminal, por exemplo
+  `npx -y rea-agents@latest analyze-javascript-application /path/to/app --json`.
+  Consulte o [guia de CLI e Evidence](docs/getting-started/cli.md).
+- **Ambientes de prática para agentes.** Crie uma cópia local de uma sessão web
+  gravada ou de um aplicativo de desktop Linux para que um agente possa praticar
+  uma tarefa e verificar o resultado. Consulte
+  [Criar um ambiente de RL](https://rea.tools/pt-BR/guides/rl-environments/).
 
-## Questions
+## Dúvidas
 
-Wondering whether you need Hopper, whether your app gets uploaded, or what to
-do when something breaks? The [FAQ](https://rea.tools/faq/) has answers, and
-you're always welcome to ask on [Discord](https://discord.gg/GkcryMnJDM).
+Quer saber se precisa do Hopper, se o seu aplicativo é enviado para algum lugar
+ou o que fazer quando algo dá errado? As [perguntas frequentes](https://rea.tools/pt-BR/faq/)
+têm as respostas, e você sempre pode perguntar no
+[Discord](https://discord.gg/GkcryMnJDM).
 
-## Documentation
+## Documentação
 
-Start with the website's [worked guides](https://rea.tools/guides/).
-For exact options, prerequisites and result contracts:
+Comece pelos [guias com exemplos](https://rea.tools/pt-BR/guides/) do site.
+Para opções exatas, pré-requisitos e contratos de resultado:
 
-- [Installation and setup](docs/getting-started/installation.md): agent registration, provider configuration, updates and uninstall.
-- [Readiness and troubleshooting](docs/getting-started/installation.md#check-readiness-for-your-task): diagnose one agent or analysis engine.
-- [CLI and Evidence](docs/getting-started/cli.md): commands, provider selection, snapshots, import/export and exit statuses.
-- [MCP contracts](docs/reference/mcp-contracts.md) and [agent prompts](docs/getting-started/mcp-prompts.md): tool results, sessions and guided investigations.
-- [Tool catalog](docs/reference/mcp-contracts.md#generated-catalog): generated inventory of tools, providers and CLI commands.
+- [Instalação e configuração](docs/getting-started/installation.md): registro de agentes, configuração de provedores, atualizações e desinstalação.
+- [Prontidão e solução de problemas](docs/getting-started/installation.md#check-readiness-for-your-task): diagnostique um agente ou mecanismo de análise.
+- [CLI e Evidence](docs/getting-started/cli.md): comandos, seleção de provedores, snapshots, importação/exportação e códigos de saída.
+- [Contratos MCP](docs/reference/mcp-contracts.md) e [prompts para agentes](docs/getting-started/mcp-prompts.md): resultados das ferramentas, sessões e investigações guiadas.
+- [Catálogo de ferramentas](docs/reference/mcp-contracts.md#generated-catalog): inventário gerado de ferramentas, provedores e comandos da CLI.
 
-Report vulnerabilities through [SECURITY.md](SECURITY.md).
+Relate vulnerabilidades conforme o [SECURITY.md](docs/../SECURITY.md).
 
-## Community
+## Comunidade
 
-- **[Discord](https://discord.gg/GkcryMnJDM)**: ask questions and share what you're investigating.
-- **[X (@reatools)](https://x.com/reatools)**: releases and new showcases.
-- **[GitHub issues](https://github.com/morluto/rea/issues)**: report a bug or ask for a feature or file format.
+- **[Discord](https://discord.gg/GkcryMnJDM)**: tire dúvidas e compartilhe o que você está investigando.
+- **[X (@reatools)](https://x.com/reatools)**: novas versões e novos casos de uso.
+- **[Issues no GitHub](https://github.com/morluto/rea/issues)**: relate um bug ou peça uma funcionalidade ou suporte a um formato de arquivo.
 
-## Contributing
+## Contribuir
 
-We'd love your help with REA! [Open an issue](https://github.com/morluto/rea/issues) to
-report a bug or suggest a feature, or [send a pull request](https://github.com/morluto/rea/pulls)
-to improve the code or docs. See [CONTRIBUTING.md](CONTRIBUTING.md) for
-development setup and checks, and the [testing guide](docs/development/testing.md)
-for verification lanes.
+Sua ajuda com o REA é muito bem-vinda! [Abra uma issue](https://github.com/morluto/rea/issues)
+para relatar um bug ou sugerir uma funcionalidade, ou
+[envie um pull request](https://github.com/morluto/rea/pulls) para melhorar o
+código ou a documentação. Consulte o [CONTRIBUTING.md](docs/../CONTRIBUTING.md)
+para configurar o ambiente de desenvolvimento e as verificações, e o
+[guia de testes](docs/development/testing.md) para os fluxos de verificação.
 
-Thanks to everyone using REA, reporting bugs, testing builds, and contributing fixes.
+Obrigado a todos que usam o REA, relatam bugs, testam versões e contribuem com
+correções.
 
-<a href="https://rea.tools/contributors/">
-  <img src="website/public/contributors/avatars.png" alt="REA contributors" />
+<a href="https://rea.tools/pt-BR/contributors/">
+  <img src="../../website/public/contributors/avatars.png" alt="Pessoas que contribuem com o REA" />
 </a>
 
 <a href="https://www.star-history.com/?repos=morluto%2Frea&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date&amp;theme=dark&amp;legend=top-left" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
-    <img alt="REA GitHub star history" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
+    <img alt="Histórico de estrelas do REA no GitHub" src="https://api.star-history.com/chart?repos=morluto/rea&amp;type=date" />
   </picture>
 </a>
 
-## Disclaimer
+## Aviso legal
 
-See [DISCLAIMER.md](DISCLAIMER.md) for responsible-use guidance.
+Consulte o [DISCLAIMER.md](docs/../DISCLAIMER.md) para orientações sobre o uso
+responsável.
 
-The project's position on illegal or unauthorized use covers all REA versions,
-distribution channels, and platforms; each copy retains its applicable licenses.
+A posição do projeto sobre uso ilegal ou não autorizado abrange todas as versões
+do REA, canais de distribuição e plataformas; cada cópia mantém as licenças
+aplicáveis.
 
-REA is for lawful research, education, interoperability, software preservation,
-and analysis of software you own or are authorized to examine.
+O REA destina-se à pesquisa, à educação, à interoperabilidade, à preservação de
+software e à análise de software que você possui ou está autorizado a examinar,
+dentro da lei.
 
-## License
+## Licença
 
 [MIT](LICENSE)
 
-REA-authored code is licensed under MIT. Third-party material retains its own
-licenses and copyright notices; see
-[Third-party notices](THIRD_PARTY_NOTICES.md) for the dependency inventory,
-preserved license texts, and external-tool terms.
+O código escrito pelos autores do REA é licenciado sob a MIT. Materiais de terceiros mantêm
+suas próprias licenças e avisos de direitos autorais; consulte os
+[avisos de terceiros](docs/../THIRD_PARTY_NOTICES.md) para ver o inventário de
+dependências, os textos de licença preservados e os termos das ferramentas
+externas.
 
-**You must legally obtain and be authorized to use commercial tools**, including
-IDA Pro / Hex-Rays decompilers, Hopper, and JEB, under their applicable
-licenses. REA grants no tool license, key, or activation entitlement. Trials and
-demos remain subject to vendor terms, including user, feature, automation, and
-output sharing restrictions. Cracked copies, stolen keys, unauthorized key
-sharing, and bypassing license restrictions are not authorized. This guidance
-does not amend MIT or third-party licenses.
+**Você precisa obter legalmente as ferramentas comerciais e ter autorização
+para usá-las**, incluindo os descompiladores IDA Pro / Hex-Rays, o Hopper e o
+JEB, de acordo com as licenças aplicáveis. O REA não concede nenhuma licença,
+chave ou direito de ativação de ferramentas. Versões de avaliação e
+demonstração continuam sujeitas aos termos dos fornecedores, incluindo
+restrições de usuários, recursos, automação e compartilhamento de resultados.
+Cópias crackeadas, chaves roubadas, compartilhamento não autorizado de chaves
+e a burla de restrições de licença não são autorizados. Estas orientações não
+alteram a licença MIT nem as licenças de terceiros.
