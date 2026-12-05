@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **Finalidade exclusiva de estudo.** Não apoiamos cópia, reprodução, redistribuição ou apropriação de trabalho de terceiros sem licença, autorização ou outra base legal aplicável. O uso das ferramentas e técnicas deste repositório é de responsabilidade de quem as utiliza. Leia o [Aviso de Uso](AVISO-DE-USO.md).
+
 <div align="center">
 
 <img src="docs/assets/rea-logo.png" alt="Logo do REA: Reverse Engineer Anything" width="200">
