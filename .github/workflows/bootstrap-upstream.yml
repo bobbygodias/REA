@@ -29,7 +29,12 @@ jobs:
 
           cp /tmp/source/README.md README_UPSTREAM.md
           cp /tmp/source/docs/readme/README_pt-BR.md README.md
-          python3 -c 'from pathlib import Path; import re; p=Path("README.md"); s=p.read_text(encoding="utf-8"); s=s.replace("src=\\"../assets/","src=\\"docs/assets/"); s=s.replace("href=\\"../","href=\\"docs/"); s=s.replace("](../../LICENSE)","](LICENSE)"); s=s.replace("](../../README.md)","](README_UPSTREAM.md)"); s=s.replace("](../","](docs/"); s=re.sub(r"\\]\\((README_[^)]+\\.md)\\)",r"](docs/readme/\\1)",s); p.write_text(s,encoding="utf-8")'
+          sed -i 's#src="../assets/#src="docs/assets/#g' README.md
+          sed -i 's#href="../#href="docs/#g' README.md
+          sed -i 's#](../../LICENSE)#](LICENSE)#g' README.md
+          sed -i 's#](../../README.md)#](README_UPSTREAM.md)#g' README.md
+          sed -i 's#](../#](docs/#g' README.md
+          sed -Ei 's#\]\((README_[^)]+\.md)\)#](docs/readme/\1)#g' README.md
 
           printf "%s\n" \
             "# Origem e política deste espelho" \
