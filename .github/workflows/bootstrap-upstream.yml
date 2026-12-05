@@ -1,4 +1,4 @@
-name: Importar snapshot do upstream REA
+name: Finalizar espelho REA em PT-BR
 
 on:
   push:
@@ -11,10 +11,10 @@ permissions:
   contents: write
 
 jobs:
-  snapshot:
+  finalizar:
     runs-on: ubuntu-latest
     steps:
-      - name: Copiar projeto original sem a pasta protegida de workflows
+      - name: Preservar workflows e documentação em Português do Brasil
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -22,9 +22,41 @@ jobs:
           git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/target
           git clone --depth 1 https://github.com/morluto/rea.git /tmp/source
           cd /tmp/target
-          rsync -a --delete --exclude=".git/" --exclude=".github/workflows/" /tmp/source/ ./
+          SOURCE_SHA="$(git -C /tmp/source rev-parse HEAD)"
+
+          mkdir -p .github/workflows-upstream
+          cp -a /tmp/source/.github/workflows/. .github/workflows-upstream/
+
+          cp /tmp/source/README.md README_UPSTREAM.md
+          cp /tmp/source/docs/readme/README_pt-BR.md README.md
+          python3 -c 'from pathlib import Path; import re; p=Path("README.md"); s=p.read_text(encoding="utf-8"); s=s.replace("src=\\"../assets/","src=\\"docs/assets/"); s=s.replace("href=\\"../","href=\\"docs/"); s=s.replace("](../../LICENSE)","](LICENSE)"); s=s.replace("](../../README.md)","](README_UPSTREAM.md)"); s=s.replace("](../","](docs/"); s=re.sub(r"\\]\\((README_[^)]+\\.md)\\)",r"](docs/readme/\\1)",s); p.write_text(s,encoding="utf-8")'
+
+          printf "%s\n" \
+            "# Origem e política deste espelho" \
+            "" \
+            "Este repositório existe para estudo técnico do projeto **REA — Reverse Engineer Anything**." \
+            "" \
+            "- Projeto original: https://github.com/morluto/rea" \
+            "- Branch de origem: \`main\`" \
+            "- Commit upstream importado: \`${SOURCE_SHA}\`" \
+            "- Licença: MIT" \
+            "- README principal: Português do Brasil" \
+            "- Código-fonte: preservado sem tradução semântica" \
+            "- Workflows upstream: preservados em \`.github/workflows-upstream/\` e desativados por segurança" \
+            "" \
+            "O arquivo \`README_UPSTREAM.md\` preserva o README original em inglês." > UPSTREAM.md
+
+          printf "%s\n" \
+            "# Workflows upstream preservados e desativados" \
+            "" \
+            "Estes arquivos são cópias dos workflows de \`morluto/rea/.github/workflows/\`." \
+            "" \
+            "Foram mantidos fora da pasta ativa \`.github/workflows/\` para impedir a execução automática de automações de terceiros no repositório de estudo." \
+            "" \
+            "O conteúdo dos workflows não foi traduzido nem modificado." > .github/workflows-upstream/README.md
+
           git config user.name "Aster Vox"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -m "chore: importar snapshot do upstream morluto/rea"
+          git add README.md README_UPSTREAM.md UPSTREAM.md .github/workflows-upstream
+          git commit -m "docs: finalizar espelho REA em Português do Brasil"
           git push origin main
