@@ -1,0 +1,89 @@
+name: Importar upstream REA
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/bootstrap-upstream.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clonar histórico completo do upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone --bare https://github.com/morluto/rea.git /tmp/rea.git
+          cd /tmp/rea.git
+          DEST="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force "$DEST" --all
+          git push "$DEST" --tags
+
+      - name: Tornar PT-BR a documentação principal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git clone /tmp/rea.git /tmp/rea-work
+          cd /tmp/rea-work
+          git checkout main
+
+          cp README.md README_UPSTREAM.md
+          cp docs/readme/README_pt-BR.md README.md
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          p = Path("README.md")
+          s = p.read_text(encoding="utf-8")
+          s = s.replace('src="../assets/', 'src="docs/assets/')
+          s = s.replace('href="../', 'href="docs/')
+          s = s.replace('](../../LICENSE)', '](LICENSE)')
+          s = s.replace('](../../README.md)', '](README_UPSTREAM.md)')
+          s = s.replace('](../', '](docs/')
+          s = re.sub(r'\]\((README_[^)]+\.md)\)', r'](docs/readme/\1)', s)
+
+          aviso = """# Espelho de estudo em Português do Brasil
+
+> Este repositório é um espelho de estudo do projeto original [morluto/rea](https://github.com/morluto/rea).
+> A autoria, os créditos e o copyright do projeto original permanecem com seus respectivos autores.
+> A licença MIT original foi preservada integralmente. O código não foi traduzido nem alterado nesta importação;
+> apenas a documentação principal foi apresentada em Português do Brasil. A versão original do README está em
+> [README_UPSTREAM.md](README_UPSTREAM.md).
+
+---
+
+"""
+          p.write_text(aviso + s, encoding="utf-8")
+          PY
+
+          SOURCE_SHA="$(git rev-parse HEAD)"
+          cat > UPSTREAM.md <<EOF
+          # Origem do projeto
+
+          Este repositório foi criado para estudo do projeto **REA — Reverse Engineer Anything**.
+
+          - Projeto original: https://github.com/morluto/rea
+          - Branch principal de origem: `main`
+          - Commit de origem importado: `${SOURCE_SHA}`
+          - Licença: MIT
+          - Alteração local inicial: documentação principal apresentada em Português do Brasil.
+
+          O código-fonte e o histórico anteriores a esta adaptação pertencem ao projeto original e aos seus contribuidores.
+          EOF
+
+          git config user.name "Aster Vox"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add README.md README_UPSTREAM.md UPSTREAM.md
+          git commit -m "docs: apresentar REA em Português do Brasil"
+
+          DEST="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push "$DEST" main
