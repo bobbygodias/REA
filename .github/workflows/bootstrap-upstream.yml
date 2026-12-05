@@ -1,4 +1,4 @@
-name: Importar upstream REA
+name: Importar snapshot do upstream REA
 
 on:
   push:
@@ -11,16 +11,20 @@ permissions:
   contents: write
 
 jobs:
-  mirror:
+  snapshot:
     runs-on: ubuntu-latest
     steps:
-      - name: Espelhar histórico, branches e tags
+      - name: Copiar projeto original sem a pasta protegida de workflows
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git clone --bare https://github.com/morluto/rea.git /tmp/rea.git
-          cd /tmp/rea.git
-          DEST="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          git push --force "$DEST" --all
-          git push "$DEST" --tags
+          git clone "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" /tmp/target
+          git clone --depth 1 https://github.com/morluto/rea.git /tmp/source
+          cd /tmp/target
+          rsync -a --delete --exclude=".git/" --exclude=".github/workflows/" /tmp/source/ ./
+          git config user.name "Aster Vox"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: importar snapshot do upstream morluto/rea"
+          git push origin main
