@@ -5,7 +5,7 @@
 
 <img src="docs/assets/rea-logo.png" alt="Logo do REA: Reverse Engineer Anything" width="200">
 
-# REA: Faça engenharia reversa de qualquer coisa
+# REA: Faça engenharia de qualquer coisa
 
 **Viu uma funcionalidade de que gostou? Entenda como ela funciona, até o nível binário.**
 
@@ -13,11 +13,10 @@ Pergunte ao seu agente de programação sobre um aplicativo, um jogo ou um site.
 explicar como uma funcionalidade funciona, mostrar as evidências e criar uma versão para o seu projeto.
 
 [![Estrelas no GitHub](https://img.shields.io/github/stars/morluto/rea?style=flat-square&logo=github)](https://github.com/morluto/rea/stargazers)
-[![Downloads mensais no npm](https://img.shields.io/npm/dm/rea-agents?style=flat-square&label=npm%20downloads)](https://www.npmjs.com/package/rea-agents)
 [![Licença MIT](https://img.shields.io/badge/license-MIT-f4c430?style=flat-square)](LICENSE)
 [![skills.sh](https://skills.sh/b/morluto/rea?style=flat-square)](https://skills.sh/morluto/rea/reverse-engineer-anything)
 
-<sub>[English](README_UPSTREAM.md) · [简体中文](docs/readme/README_zh.md) · [繁體中文](docs/readme/README_zh-TW.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Tiếng Việt](docs/readme/README_vi.md) · [ไทย](docs/readme/README_th.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Українська](docs/readme/README_uk.md) · [Polski](docs/readme/README_pl.md) · **Português (Brasil)** · [العربية](docs/readme/README_ar.md) · [فارسی](docs/readme/README_fa.md) · [Bahasa Indonesia](docs/readme/README_id.md) · [Italiano](docs/readme/README_it.md) · [Ελληνικά](docs/readme/README_el.md) · [മലയാളം](docs/readme/README_ml.md) · [Roman Urdu](docs/readme/README_ur-Latn.md) · [Română](docs/readme/README_ro.md) · [Български](docs/readme/README_bg.md) · [हिन्दी](docs/readme/README_hi.md) · [Nederlands](docs/readme/README_nl.md) · [বাংলা](docs/readme/README_bn.md)</sub>
+<sub>[English](README_UPSTREAM.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · **Português (Brasil)** ·</sub>
 
 <a href="https://rea.tools/pt-BR/get-started/"><img alt="Comece agora" src="https://img.shields.io/badge/Get%20started-4493F8?style=for-the-badge" height="40"></a> <a href="https://discord.gg/GkcryMnJDM"><img alt="Participe do nosso Discord" src="https://img.shields.io/badge/Join%20us%20on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" height="40"></a> <a href="https://x.com/intent/follow?screen_name=reatools"><img alt="Siga o REA no X" src="https://img.shields.io/badge/Follow%20us%20on%20X-000000?style=for-the-badge&logo=x&logoColor=white" height="40"></a>
 
@@ -47,7 +46,7 @@ e os resultados incluem as evidências e limitações por trás de cada conclus�
 Ele mostra cada passo para o seu computador e o seu agente, e traz um texto
 pronto para colar, para que o seu agente configure o REA por você.
 
-Nunca usou um agente de IA? Comece pelo [guia para iniciantes](https://rea.tools/pt-BR/guides/new-to-ai-agents/). Primeira vez ouvindo o termo? Leia [o que é engenharia reversa](https://rea.tools/pt-BR/guides/what-is-reverse-engineering/).
+Primeira vez ouvindo o termo? Leia [o que é eng reversa](https://rea.tools/pt-BR/guides/what-is-reverse-engineering/).
 
 Com o [Node.js](https://rea.tools/pt-BR/get-started/#install-node) instalado,
 execute este comando em uma pasta confiável fora do projeto que você vai
@@ -79,19 +78,6 @@ atualizações e solução de problemas.
 Cada exemplo começa com uma única pergunta a um agente. Leia o estudo de caso
 para ver as evidências que o REA retornou e como o resultado foi verificado.
 
-### Jogo do dinossauro: mude a velocidade do jogo
-
-<a href="https://rea.tools/pt-BR/examples/dino-lab/"><img src="docs/assets/readme/dino.jpg" alt="O jogo do dinossauro reconstruído no meio de um pulo, com um controle deslizante de velocidade, ao lado da resposta do agente: a velocidade começa em 6 e aumenta 0,001 a cada atualização, enquanto estiver abaixo de 13." width="800" /></a>
-
-Encontre a regra que acelera o jogo e depois reconstrua-o com um controle
-deslizante de velocidade. [Jogue o jogo reconstruído](https://rea.tools/pt-BR/examples/dino-lab/)
-
-### Notion: acompanhe uma cópia da página até a área de transferência
-
-<a href="https://rea.tools/pt-BR/showcase/notion/"><img src="docs/assets/readme/notion.jpg" alt="O caminho da ação de copiar do Notion, da página, passando pelo preload e pelo processo principal, até a área de transferência do Electron, ligados pelo canal notion:clipboard:write." width="800" /></a>
-
-Acompanhe, passo a passo, como o aplicativo de desktop do Notion copia texto e
-HTML, com o código de cada etapa. [Leia o estudo de caso](https://rea.tools/pt-BR/showcase/notion/)
 
 ### Aegis: reconstrua os códigos de login de um aplicativo Android
 
@@ -100,14 +86,6 @@ HTML, com o código de cada etapa. [Leia o estudo de caso](https://rea.tools/pt-
 Descubra como o autenticador Aegis gera seus códigos de login de seis dígitos e
 depois reconstrua o cálculo com um relógio que você pode ajustar. [Leia o estudo de caso](https://rea.tools/pt-BR/showcase/aegis/)
 
-### DX-Ball: recupere a panorâmica do som de um jogo
-
-<a href="https://rea.tools/pt-BR/showcase/dx-ball/"><img src="docs/assets/readme/dx-ball.jpg" alt="O cálculo de panorâmica do som do DX-Ball, da função em 0x00406400 até um código C mantido e verificado contra 3.205 casos do original." width="800" /></a>
-
-Recupere como a posição de um tijolo define de que lado você ouve a batida e
-compare o C reconstruído com o original em 3.205 casos.
-[Leia o estudo de caso](https://rea.tools/pt-BR/showcase/dx-ball/) ·
-[Repositório da reconstrução](https://github.com/N0zoM1z0/dx-ball)
 
 ### CTF: resolva um verificador de flag
 
